@@ -1,0 +1,397 @@
+/* ================================================================ SPECTRUM — themes
+   Each theme overrides the tokens defined in app.css :root. Selectors are plain [data-theme] (not html[...])
+   so a theme can also be applied to a single element, which is how the previews in Settings > Themes work. */
+
+/* tokens derived from other tokens are recomputed wherever a theme is set (custom properties resolve where declared) */
+[data-theme] {
+  color: var(--text);
+  --h: calc(var(--hue) + var(--hue-base));
+  --bg: rgb(var(--bg-rgb)); --bg2: rgb(var(--surface-2));
+  --accent: hsl(var(--h) var(--acc-s) var(--acc-l));
+  --accent-2: hsl(calc(var(--h) + 120) var(--acc-s) var(--acc-l));
+  --accent-3: hsl(calc(var(--h) + 240) var(--acc-s) var(--acc-l));
+  --panel: rgba(var(--ink),.035);
+  --panel-2: rgba(var(--ink),.06);
+  --line: rgba(var(--ink),.075);
+  --line-2: rgba(var(--ink),.14);
+}
+
+/* Midnight: the original look */
+[data-theme="midnight"] {
+  --bg-rgb: 6,7,11; --surface: 16,18,27; --surface-2: 10,11,17; --ink: 255,255,255;
+  --text: #eceef6; --muted: #8b90a5; --dim: #5d6277; --code: #b9c0dd;
+  --acc-s: 95%; --acc-l: 62%; --glow-l: 55%; --glow-a: 1; --glow-offs: 0,120,240;
+  --rainbow: conic-gradient(from 0deg, #ff2d55, #ff9f0a, #ffd60a, #30d158, #40c8e0, #0a84ff, #bf5af2, #ff2d55);
+  --title-shadow: 0 4px 30px rgba(0,0,0,.6); color-scheme: dark; --scheme: dark;
+}
+
+/* OLED: true black, saves power on OLED screens */
+[data-theme="oled"] {
+  --bg-rgb: 0,0,0; --surface: 12,12,14; --surface-2: 0,0,0; --ink: 255,255,255;
+  --text: #f2f2f5; --muted: #8a8a96; --dim: #55555f; --code: #c8c8d4;
+  --acc-s: 100%; --acc-l: 60%; --glow-l: 50%; --glow-a: .6; --glow-offs: 0,120,240;
+  --rainbow: conic-gradient(from 0deg, #ff2d55, #ff9f0a, #ffd60a, #30d158, #40c8e0, #0a84ff, #bf5af2, #ff2d55);
+  --title-shadow: 0 4px 30px rgba(0,0,0,.8); color-scheme: dark; --scheme: dark;
+}
+
+/* Light: clean and bright */
+[data-theme="light"] {
+  --bg-rgb: 242,244,249; --surface: 255,255,255; --surface-2: 234,237,244; --ink: 22,26,44;
+  --text: #171a28; --muted: #5d6276; --dim: #9196aa; --code: #3d4560;
+  --acc-s: 85%; --acc-l: 50%; --glow-l: 62%; --glow-a: .55; --glow-offs: 0,120,240;
+  --rainbow: conic-gradient(from 0deg, #ff375f, #ff9f0a, #ffd60a, #34c759, #30b0c7, #007aff, #af52de, #ff375f);
+  --title-shadow: 0 2px 18px rgba(255,255,255,.7); color-scheme: light; --scheme: light;
+}
+
+/* Toffee: warm caramel and cream */
+[data-theme="toffee"] {
+  --bg-rgb: 27,18,12; --surface: 48,33,23; --surface-2: 34,23,16; --ink: 255,232,205;
+  --text: #f7e8d6; --muted: #c2a386; --dim: #8b6c54; --code: #f0c99c;
+  --acc-s: 72%; --acc-l: 58%; --glow-l: 48%; --glow-a: .95; --glow-offs: 0,18,-22;
+  --rainbow: conic-gradient(from 0deg, #b5651d, #e09a4f, #f6cf96, #fff1dc, #d9883a, #8b4513, #b5651d);
+  --title-shadow: 0 4px 30px rgba(20,10,0,.7); color-scheme: dark; --scheme: dark;
+}
+
+/* Latte: light, creamy coffee */
+[data-theme="latte"] {
+  --bg-rgb: 246,239,229; --surface: 255,251,245; --surface-2: 238,228,214; --ink: 74,48,28;
+  --text: #3a291c; --muted: #85695a; --dim: #b39b87; --code: #7a4d2c;
+  --acc-s: 58%; --acc-l: 44%; --glow-l: 60%; --glow-a: .6; --glow-offs: 0,15,-25;
+  --rainbow: conic-gradient(from 0deg, #8b5a2b, #c08552, #e8c39e, #f5e6d3, #a0522d, #6f4e37, #8b5a2b);
+  --title-shadow: 0 2px 18px rgba(255,248,235,.8); color-scheme: light; --scheme: light;
+}
+
+/* Sakura: pastel anime pink, with falling petals */
+[data-theme="sakura"] {
+  --bg-rgb: 255,240,246; --surface: 255,250,252; --surface-2: 252,229,239; --ink: 122,38,82;
+  --text: #4b1f37; --muted: #9b6382; --dim: #c99ab3; --code: #b0407a;
+  --acc-s: 82%; --acc-l: 64%; --glow-l: 76%; --glow-a: .9; --glow-offs: 0,-62,-150;
+  --rainbow: conic-gradient(from 0deg, #ff8fb8, #ffc2d8, #e7b8ff, #b9a6ff, #9fd8ff, #ffd6e8, #ff8fb8);
+  --title-shadow: 0 2px 18px rgba(255,255,255,.8); color-scheme: light; --scheme: light;
+}
+
+/* Neon Tokyo: anime night city, magenta and cyan */
+[data-theme="neon"] {
+  --bg-rgb: 13,6,24; --surface: 31,14,50; --surface-2: 20,9,35; --ink: 250,215,255;
+  --text: #fbeaff; --muted: #b598d1; --dim: #6f5590; --code: #7ff3ff;
+  --acc-s: 100%; --acc-l: 63%; --glow-l: 55%; --glow-a: 1.15; --glow-offs: 0,-85,-140;
+  --rainbow: conic-gradient(from 0deg, #ff2fd6, #b026ff, #5d3bff, #00e5ff, #ff2fd6);
+  --title-shadow: 0 0 24px rgba(255,47,214,.55); color-scheme: dark; --scheme: dark;
+}
+
+/* Cyberpunk: black and hazard yellow, with scanlines */
+[data-theme="cyber"] {
+  --bg-rgb: 9,9,6; --surface: 22,22,14; --surface-2: 13,13,9; --ink: 255,250,190;
+  --text: #f5f1cf; --muted: #a9a47a; --dim: #66634a; --code: #00f0ff;
+  --acc-s: 98%; --acc-l: 54%; --glow-l: 50%; --glow-a: .75; --glow-offs: 0,130,-55;
+  --rainbow: conic-gradient(from 0deg, #fcee0a, #fcee0a 30%, #00f0ff 45%, #ff003c 70%, #fcee0a);
+  --title-shadow: 3px 0 0 rgba(255,0,60,.55), -3px 0 0 rgba(0,240,255,.45); color-scheme: dark; --scheme: dark;
+}
+
+/* Arctic: cool frosty blue-grey */
+[data-theme="arctic"] {
+  --bg-rgb: 30,34,42; --surface: 44,50,61; --surface-2: 36,41,51; --ink: 216,224,236;
+  --text: #e8edf4; --muted: #9ca8bb; --dim: #66728a; --code: #88c0d0;
+  --acc-s: 48%; --acc-l: 66%; --glow-l: 58%; --glow-a: .7; --glow-offs: 0,-25,55;
+  --rainbow: conic-gradient(from 0deg, #88c0d0, #81a1c1, #5e81ac, #b48ead, #a3be8c, #88c0d0);
+  --title-shadow: 0 4px 30px rgba(10,14,20,.6); color-scheme: dark; --scheme: dark;
+}
+
+/* Forest: deep greens and moss */
+[data-theme="forest"] {
+  --bg-rgb: 9,19,13; --surface: 20,37,27; --surface-2: 13,27,19; --ink: 215,250,225;
+  --text: #e5f4ea; --muted: #8fb39b; --dim: #55765f; --code: #b7e4a8;
+  --acc-s: 62%; --acc-l: 55%; --glow-l: 45%; --glow-a: .9; --glow-offs: 0,-45,40;
+  --rainbow: conic-gradient(from 0deg, #2d6a4f, #52b788, #b7e4c7, #d8c06a, #74c69d, #2d6a4f);
+  --title-shadow: 0 4px 30px rgba(0,10,4,.7); color-scheme: dark; --scheme: dark;
+}
+
+/* Ocean: deep sea blues and teal */
+[data-theme="ocean"] {
+  --bg-rgb: 4,15,29; --surface: 11,31,54; --surface-2: 7,22,41; --ink: 205,232,255;
+  --text: #e2f1ff; --muted: #8babcb; --dim: #4f6c8a; --code: #7fe0ff;
+  --acc-s: 85%; --acc-l: 58%; --glow-l: 48%; --glow-a: 1; --glow-offs: 0,-30,35;
+  --rainbow: conic-gradient(from 0deg, #023e8a, #0077b6, #00b4d8, #90e0ef, #48cae4, #023e8a);
+  --title-shadow: 0 4px 30px rgba(0,8,20,.7); color-scheme: dark; --scheme: dark;
+}
+
+/* Sunset: dusk purples into orange */
+[data-theme="sunset"] {
+  --bg-rgb: 25,11,22; --surface: 45,20,36; --surface-2: 34,15,28; --ink: 255,224,214;
+  --text: #ffeee7; --muted: #c99a9f; --dim: #85606b; --code: #ffb38a;
+  --acc-s: 92%; --acc-l: 62%; --glow-l: 52%; --glow-a: 1; --glow-offs: 0,35,-60;
+  --rainbow: conic-gradient(from 0deg, #ff5e62, #ff9966, #ffcc70, #f78ca0, #c471ed, #ff5e62);
+  --title-shadow: 0 4px 30px rgba(20,0,10,.7); color-scheme: dark; --scheme: dark;
+}
+
+/* Vampire: velvet purple and blood red */
+[data-theme="vampire"] {
+  --bg-rgb: 22,17,28; --surface: 40,32,50; --surface-2: 30,24,38; --ink: 245,232,255;
+  --text: #f5eefc; --muted: #a998bd; --dim: #685a7b; --code: #ff8fa3;
+  --acc-s: 78%; --acc-l: 64%; --glow-l: 45%; --glow-a: .9; --glow-offs: 0,90,-30;
+  --rainbow: conic-gradient(from 0deg, #c1121f, #ff4d6d, #bd93f9, #7b2cbf, #c1121f);
+  --title-shadow: 0 4px 30px rgba(10,0,10,.7); color-scheme: dark; --scheme: dark;
+}
+
+/* Anime: shonen manga page - ink black on paper white, red-orange action accent */
+[data-theme="anime"] {
+  --bg-rgb: 250,248,243; --surface: 255,255,255; --surface-2: 239,236,229; --ink: 17,17,17;
+  --text: #111111; --muted: #4f4f4f; --dim: #8c8c8c; --code: #c8321a;
+  --acc-s: 92%; --acc-l: 48%; --glow-l: 62%; --glow-a: .4; --glow-offs: 0,28,-14;
+  --rainbow: conic-gradient(from 0deg, #111, #ff4d1a, #ffb000, #111, #e8222a, #111);
+  --title-shadow: 3px 3px 0 rgba(255,77,26,.35); color-scheme: light; --scheme: light;
+}
+
+/* Christmas: pine green, berry red and gold */
+[data-theme="xmas"] {
+  --bg-rgb: 9,22,15; --surface: 21,41,29; --surface-2: 14,30,21; --ink: 232,255,238;
+  --text: #f3f8f1; --muted: #a8c2ae; --dim: #5f7d67; --code: #ffd47a;
+  --acc-s: 78%; --acc-l: 58%; --glow-l: 42%; --glow-a: .9; --glow-offs: 0,140,50;
+  --rainbow: conic-gradient(from 0deg, #c8102e, #ffd166, #1e7b45, #f8f8f8, #c8102e);
+  --title-shadow: 0 4px 30px rgba(0,8,3,.75); color-scheme: dark; --scheme: dark;
+}
+
+/* Halloween: pumpkin orange and witchy purple on black */
+[data-theme="halloween"] {
+  --bg-rgb: 13,8,16; --surface: 32,18,38; --surface-2: 22,12,27; --ink: 255,226,204;
+  --text: #fbefe4; --muted: #b99ca2; --dim: #705668; --code: #c29bff;
+  --acc-s: 98%; --acc-l: 56%; --glow-l: 46%; --glow-a: .95; --glow-offs: 0,250,-20;
+  --rainbow: conic-gradient(from 0deg, #ff7518, #8a2be2, #1a1a1a, #ff9a3c, #5b1f8c, #ff7518);
+  --title-shadow: 0 4px 30px rgba(10,0,10,.8); color-scheme: dark; --scheme: dark;
+}
+
+/* New Year: black tie, gold and champagne */
+[data-theme="newyear"] {
+  --bg-rgb: 7,7,9; --surface: 23,21,17; --surface-2: 13,12,10; --ink: 255,240,212;
+  --text: #f8f0e1; --muted: #b6a98f; --dim: #6e6451; --code: #f1d39a;
+  --acc-s: 78%; --acc-l: 58%; --glow-l: 46%; --glow-a: .7; --glow-offs: 0,-12,14;
+  --rainbow: conic-gradient(from 0deg, #b8860b, #f7e7ce, #ffd700, #fff8e7, #c9a227, #b8860b);
+  --title-shadow: 0 0 26px rgba(255,215,0,.25); color-scheme: dark; --scheme: dark;
+}
+
+/* Valentine's: rose and wine */
+[data-theme="valentine"] {
+  --bg-rgb: 30,9,18; --surface: 54,18,34; --surface-2: 40,13,25; --ink: 255,221,232;
+  --text: #ffeef3; --muted: #d59cb0; --dim: #8c566b; --code: #ffa3c2;
+  --acc-s: 88%; --acc-l: 65%; --glow-l: 52%; --glow-a: 1; --glow-offs: 0,-25,20;
+  --rainbow: conic-gradient(from 0deg, #ff4d6d, #ff8fab, #ffc2d1, #c9184a, #ff4d6d);
+  --title-shadow: 0 4px 30px rgba(30,0,10,.7); color-scheme: dark; --scheme: dark;
+}
+
+/* Easter: soft spring pastels */
+[data-theme="easter"] {
+  --bg-rgb: 250,247,238; --surface: 255,255,252; --surface-2: 241,236,250; --ink: 66,56,110;
+  --text: #2c2742; --muted: #675f88; --dim: #a39dc0; --code: #7352c2;
+  --acc-s: 62%; --acc-l: 58%; --glow-l: 80%; --glow-a: .85; --glow-offs: 0,-148,100;
+  --rainbow: conic-gradient(from 0deg, #ffb3c6, #ffe5a5, #b9f3c8, #a8d8ff, #d7b8ff, #ffb3c6);
+  --title-shadow: 0 2px 18px rgba(255,255,255,.8); color-scheme: light; --scheme: light;
+}
+
+/* Lunar New Year: lantern red and lucky gold */
+[data-theme="lunar"] {
+  --bg-rgb: 34,6,8; --surface: 62,15,17; --surface-2: 46,10,12; --ink: 255,229,192;
+  --text: #fff3e0; --muted: #e2ab8c; --dim: #98624d; --code: #ffd27a;
+  --acc-s: 92%; --acc-l: 56%; --glow-l: 46%; --glow-a: .95; --glow-offs: 0,-44,-28;
+  --rainbow: conic-gradient(from 0deg, #d00000, #ffba08, #faa307, #9d0208, #ffd60a, #d00000);
+  --title-shadow: 0 4px 30px rgba(20,0,0,.75); color-scheme: dark; --scheme: dark;
+}
+
+/* St. Patrick's Day: shamrock greens and gold */
+[data-theme="stpaddy"] {
+  --bg-rgb: 6,22,12; --surface: 16,44,26; --surface-2: 10,32,18; --ink: 220,255,228;
+  --text: #edfff1; --muted: #9ac9a6; --dim: #5a8a66; --code: #ffd75e;
+  --acc-s: 70%; --acc-l: 50%; --glow-l: 44%; --glow-a: .95; --glow-offs: 0,-95,-20;
+  --rainbow: conic-gradient(from 0deg, #0b6623, #3cb043, #ffd700, #98fb98, #228b22, #0b6623);
+  --title-shadow: 0 4px 30px rgba(0,12,4,.75); color-scheme: dark; --scheme: dark;
+}
+
+/* Harvest: Thanksgiving amber, pumpkin and brown */
+[data-theme="harvest"] {
+  --bg-rgb: 25,14,8; --surface: 48,28,15; --surface-2: 36,20,11; --ink: 255,228,194;
+  --text: #fbefdd; --muted: #caa27c; --dim: #88664a; --code: #ffbf5e;
+  --acc-s: 86%; --acc-l: 54%; --glow-l: 44%; --glow-a: .95; --glow-offs: 0,-18,22;
+  --rainbow: conic-gradient(from 0deg, #8b3a0f, #d2691e, #f4a261, #e9c46a, #a0522d, #8b3a0f);
+  --title-shadow: 0 4px 30px rgba(15,5,0,.75); color-scheme: dark; --scheme: dark;
+}
+
+/* ---------------------------------------------------------------- theme extras */
+/* light themes: softer shadows, readable status colours */
+[data-theme="light"] .panel, [data-theme="latte"] .panel, [data-theme="sakura"] .panel, [data-theme="easter"] .panel { box-shadow: 0 1px 2px rgba(var(--ink),.04), 0 8px 24px -16px rgba(var(--ink),.18); }
+[data-theme="light"] .btn.primary, [data-theme="latte"] .btn.primary, [data-theme="sakura"] .btn.primary,
+[data-theme="anime"] .btn.primary, [data-theme="easter"] .btn.primary { color: #fff; }
+
+/* Sakura: falling petals (GPU transforms only) */
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.petals i {
+  position: absolute; top: -40px; width: 14px; height: 11px; border-radius: 80% 0 80% 0; opacity: .75;
+  background: linear-gradient(135deg, #ffd1e3, #ff9cc2); will-change: transform;
+  animation: petal-fall var(--t) linear infinite; animation-delay: var(--d);
+}
+@keyframes petal-fall {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(var(--sway), 55vh, 0) rotate(200deg); }
+  100% { transform: translate3d(calc(var(--sway) * -.4), 112vh, 0) rotate(420deg); }
+}
+
+/* Cyberpunk: static scanlines + sharp corners */
+[data-theme="cyber"] .backdrop::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,250,190,.035) 0 1px, transparent 1px 3px);
+}
+html[data-theme="cyber"] { --radius: 4px; }
+html[data-theme="cyber"] .btn, html[data-theme="cyber"] .chip { border-radius: 3px; }
+
+/* Neon: glowing headings */
+[data-theme="neon"] .page-head h1 .grad { filter: drop-shadow(0 0 12px rgba(255,47,214,.45)); }
+
+/* ---------------------------------------------------------------- seasonal & anime extras (pure CSS, no images or web fonts) */
+/* particle layers share the petals container: .fx.<type>, created from app.js only when Reduce motion is off */
+.fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fx i { position: absolute; will-change: transform; animation-delay: var(--d); }
+/* snow: soft round flakes drifting down */
+.fx.snow i { top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o);
+  box-shadow: 0 0 6px rgba(255,255,255,.6); animation: snow-fall var(--t) linear infinite; animation-delay: var(--d); }
+@keyframes snow-fall {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(var(--sway), 52vh, 0); }
+  100% { transform: translate3d(0, 106vh, 0); }
+}
+/* sparkle: four-point gold glints that twinkle in place */
+.fx.sparkle i { width: var(--s); height: var(--s); opacity: 0;
+  background: radial-gradient(circle, #fffbe8 0, #ffe08a 35%, #d4a017 70%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: twinkle var(--t) ease-in-out infinite; animation-delay: var(--d); }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 50% { opacity: .85; transform: scale(1) rotate(45deg); } }
+/* hearts: rise slowly from the bottom */
+.fx.hearts i { bottom: -34px; font-style: normal; font-size: var(--s); line-height: 1; color: var(--c); opacity: .45; font-family: "Segoe UI Symbol", sans-serif;
+  animation: heart-rise var(--t) linear infinite; animation-delay: var(--d); }
+.fx.hearts i::before { content: "\2665"; }
+@keyframes heart-rise {
+  0%   { transform: translate3d(0, 0, 0) rotate(-12deg); }
+  50%  { transform: translate3d(var(--sway), -55vh, 0) rotate(12deg); }
+  100% { transform: translate3d(0, -115vh, 0) rotate(-12deg); }
+}
+/* leaves: tumbling autumn leaves (same path as the sakura petals) */
+.fx.leaves i { top: -40px; width: 17px; height: 12px; border-radius: 0 85% 0 85%; background: linear-gradient(135deg, var(--c), #7c2d12); opacity: .8;
+  animation: petal-fall var(--t) linear infinite; animation-delay: var(--d); }
+@media (prefers-reduced-motion: reduce) { .fx { display: none; } }
+
+/* previews in Settings > Themes */
+.tp-fx { position: absolute; width: 6px; height: 6px; border-radius: 50%; }
+.tp-snow { background: #fff; box-shadow: 0 0 4px rgba(255,255,255,.8); }
+.tp-sparkle { width: 9px; height: 9px; border-radius: 0; background: #ffe08a; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.tp-hearts { width: auto; height: auto; border-radius: 0; font-size: 10px; line-height: 1; color: #ff8fab; font-family: "Segoe UI Symbol", sans-serif; }
+.tp-hearts::before { content: "\2665"; }
+.tp-leaves { width: 9px; height: 7px; border-radius: 0 85% 0 85%; background: #d97706; transform: rotate(-25deg); }
+
+/* Anime: halftone dots and speed lines radiating from the top-right, manga-panel borders */
+[data-theme="anime"] .backdrop::after, [data-theme="anime"].tprev::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-conic-gradient(from 0deg at 100% 0%, rgba(17,17,17,.07) 0deg .9deg, transparent .9deg 5deg),
+    radial-gradient(circle, rgba(17,17,17,.13) 1.1px, transparent 1.5px) 0 0 / 8px 8px;
+  -webkit-mask-image: radial-gradient(130% 100% at 100% 0%, #000 0%, rgba(0,0,0,.35) 45%, transparent 75%);
+          mask-image: radial-gradient(130% 100% at 100% 0%, #000 0%, rgba(0,0,0,.35) 45%, transparent 75%);
+}
+[data-theme="anime"].tprev::after { z-index: 0; }
+html[data-theme="anime"] { --radius: 6px; }
+[data-theme="anime"] .panel { border: 2px solid #111; box-shadow: 4px 4px 0 #111; }
+[data-theme="anime"] .tile { border: 2px solid #111; box-shadow: 3px 3px 0 #111; }
+[data-theme="anime"] .btn { border-radius: 4px; border: 2px solid #111; }
+[data-theme="anime"] .btn.primary { border: 2px solid #111; box-shadow: 3px 3px 0 #111; }
+[data-theme="anime"] .page-head h1 { font-style: italic; letter-spacing: -.02em; }
+
+/* Christmas: a faint string of fairy lights along the top */
+[data-theme="xmas"] .backdrop::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; pointer-events: none; opacity: .55;
+  background:
+    radial-gradient(circle at 12px 9px, #ff4d4d 0 2.5px, transparent 4px) 0 0 / 96px 18px,
+    radial-gradient(circle at 36px 9px, #ffd166 0 2.5px, transparent 4px) 0 0 / 96px 18px,
+    radial-gradient(circle at 60px 9px, #4ade80 0 2.5px, transparent 4px) 0 0 / 96px 18px,
+    radial-gradient(circle at 84px 9px, #fef3c7 0 2.5px, transparent 4px) 0 0 / 96px 18px;
+}
+/* Halloween: a big pale moon in the corner */
+[data-theme="halloween"] .backdrop::after, [data-theme="halloween"].tprev::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 88% 12%, rgba(255,236,200,.16) 0 7%, rgba(255,150,40,.08) 7.5% 13%, transparent 24%);
+}
+/* New Year: champagne bubbles rising (static dots, fading upward) */
+[data-theme="newyear"] .backdrop::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, rgba(247,231,206,.22) 1.4px, transparent 2px) 0 0 / 46px 46px,
+              radial-gradient(circle, rgba(255,215,0,.16) 1px, transparent 1.6px) 23px 23px / 46px 46px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%); mask-image: linear-gradient(to top, #000, transparent 70%);
+}
+/* Easter: pastel egg-stripe zigzags along the bottom */
+[data-theme="easter"] .backdrop::after, [data-theme="easter"].tprev::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; pointer-events: none; opacity: .35;
+  background:
+    linear-gradient(135deg, transparent 75%, #ffb3c6 75%) 0 0 / 28px 28px,
+    linear-gradient(225deg, transparent 75%, #b9f3c8 75%) 0 0 / 28px 28px,
+    linear-gradient(45deg, #a8d8ff 25%, transparent 25%) 0 0 / 28px 28px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent);
+}
+/* Lunar New Year: gold lattice of lucky coins */
+[data-theme="lunar"] .backdrop::after, [data-theme="lunar"].tprev::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, transparent 5px, rgba(255,186,8,.13) 5.5px 7px, transparent 7.5px) 0 0 / 64px 64px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000, transparent 70%); mask-image: radial-gradient(120% 90% at 50% 0%, #000, transparent 70%);
+}
+/* St. Patrick's: a scatter of faint clovers (three overlapping dots) */
+[data-theme="stpaddy"] .backdrop::after, [data-theme="stpaddy"].tprev::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(60,176,67,.18) 0 4px, transparent 4.5px) 0 0 / 80px 80px,
+    radial-gradient(circle at 45% 50%, rgba(60,176,67,.18) 0 4px, transparent 4.5px) 0 0 / 80px 80px,
+    radial-gradient(circle at 55% 50%, rgba(60,176,67,.18) 0 4px, transparent 4.5px) 0 0 / 80px 80px;
+}
+/* Harvest: warm low sun glow */
+[data-theme="harvest"] .backdrop::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(90% 50% at 50% 110%, rgba(244,162,97,.16), transparent 70%);
+}
+
+/* Black Out: pure black and greys only. Unlike OLED Black there is no colour anywhere in the UI (game art stays in colour). */
+[data-theme="blackout"] {
+  --bg-rgb: 0,0,0; --surface: 0,0,0; --surface-2: 0,0,0; --ink: 255,255,255;
+  --text: #d6d6d6; --muted: #9a9a9a; --dim: #6b6b6b; --code: #bdbdbd;
+  --acc-s: 0%; --acc-l: 88%; --glow-l: 0%; --glow-a: 0; --glow-offs: 0,0,0;
+  --rainbow: conic-gradient(from 0deg, #1a1a1a, #6e6e6e, #e6e6e6, #6e6e6e, #1a1a1a);
+  --panel: rgba(255,255,255,.025); --panel-2: rgba(255,255,255,.05);
+  --line: #141414; --line-2: #222;
+  --title-shadow: none; color-scheme: dark; --scheme: dark;
+}
+[data-theme="blackout"] .backdrop canvas, [data-theme="blackout"] .gridlines { display: none; }
+[data-theme="blackout"] .sidebar::after { opacity: .25; }
+[data-theme="blackout"] .nav button.active svg { color: #fff; filter: none; }
+[data-theme="blackout"] .nav-ink { background: #0b0b0b; border-color: #262626; box-shadow: inset 3px 0 0 #e6e6e6; }
+[data-theme="blackout"] .live-dot { background: #e6e6e6; animation: none; }
+[data-theme="blackout"] .side-app svg:first-child, [data-theme="blackout"] .side-split .side-app svg:first-child { color: #bdbdbd !important; }
+[data-theme="blackout"] .side-app:hover, [data-theme="blackout"] .side-split .side-app:not(.missing):hover {
+  border-color: #3a3a3a; background: #0d0d0d; box-shadow: none; color: #fff;
+}
+[data-theme="blackout"] .side-app:hover svg:first-child { color: #fff !important; }
+[data-theme="blackout"] .btn.primary { background: #e6e6e6; color: #000; box-shadow: none; }
+/* Black Out: grey out the UI accents that use fixed saturation (game art and covers keep their colour) */
+[data-theme="blackout"] ::selection { background: rgba(255,255,255,.25); }
+[data-theme="blackout"] ::-webkit-scrollbar-thumb:hover { background-color: #3a3a3a; }
+[data-theme="blackout"] .logo stop { stop-color: #e6e6e6; }
+[data-theme="blackout"] .logo svg { filter: none; }
+[data-theme="blackout"] .brand-text { background: none; color: #e6e6e6; }
+[data-theme="blackout"] .side-week-bars i:not(.zero) { background: linear-gradient(180deg, #d6d6d6, #6b6b6b); }
+[data-theme="blackout"] .hm-cell { --cc: #e6e6e6; }
+[data-theme="blackout"] .vbar i { background: linear-gradient(180deg, #d6d6d6, #555); box-shadow: none; }
+[data-theme="blackout"] .bar-fill { background: linear-gradient(90deg, #8a8a8a, #e6e6e6); box-shadow: none; }
+[data-theme="blackout"] .btn:hover { border-color: #3a3a3a; box-shadow: none; }
+[data-theme="blackout"] .chip.active { background: #1a1a1a; border-color: #333; box-shadow: none; }
+[data-theme="blackout"] .menu button:hover { background: #141414; }
+[data-theme="blackout"] .tile:hover { border-color: #333; }
+[data-theme="blackout"] .tile::before { background: #4a4a4a; box-shadow: none; }
+[data-theme="blackout"] .tile .lbl svg { color: #bdbdbd; }
+[data-theme="blackout"] .wide-play, [data-theme="blackout"] .card-play, [data-theme="blackout"] .lc-play { background: rgba(230,230,230,.92); color: #000; box-shadow: none; }
+[data-theme="blackout"] .play-big::before { background: #e6e6e6; }
+[data-theme="blackout"] .play-big { color: #000; }
+[data-theme="blackout"] .card:hover { box-shadow: 0 26px 50px -18px #000, 0 0 0 1px #444; }
+[data-theme="blackout"] .wide:hover { border-color: #444; box-shadow: 0 18px 40px -16px #000; }
+[data-theme="blackout"] .card.running::after { opacity: .2; }
+[data-theme="blackout"] .card-fav { color: #f2f2f2; filter: none; }

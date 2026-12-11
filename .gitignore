@@ -1,0 +1,18 @@
+# Chromium engine (CEF/CefSharp NuGet packages): ~500 MB, libcef.dll alone is over GitHub's 100 MB file limit
+installer/cef/
+
+# Build output (Spectrum.exe plus copied Chromium files)
+installer/out/
+build/
+*.lnk
+
+# Editor / notes app settings
+.obsidian/
+.vscode/
+Untitled/
+
+# Debug symbols, logs and Windows junk
+*.pdb
+*.log
+Thumbs.db
+desktop.ini
