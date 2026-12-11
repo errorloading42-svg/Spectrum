@@ -759,7 +759,7 @@ function launcherCard(l, i) {
         <button class="lc-play" data-act="play" title="Play"><svg><use href="#i-play"/></svg></button></div>`).join('')}</div>`
       : `<p class="muted lc-empty">${l.sources && l.sources.length ? 'No games found yet — try a rescan.' : 'Spectrum doesn’t read this launcher’s library yet, but you can open it from here.'}</p>`}
     <div class="lc-actions"><button class="btn primary" data-lact="open"><svg><use href="#i-play"/></svg>Open ${esc(l.name.replace(/ (App|Launcher|Games Launcher)$/, ''))}</button>
-      ${games.length > (l.kind === 'minecraft' ? 4 : 3) ? `<button class="btn" data-lact="games">${open ? 'Show less' : `Show all ${games.length}`}</button>` : ''}</div>
+      ${games.length > (l.kind === 'minecraft' ? 4 : 3) ? `<button class="btn" data-lact="games">${open ? 'Show less' : `Show all ${games.length}`}</button>` : ''}${l.running ? `<button class="btn" data-lact="close" title="Close this launcher"><svg><use href="#i-power"/></svg>Close</button>` : ''}</div>
   </div>`;
 }
 function launchersHTML(animate) {
@@ -807,6 +807,13 @@ async function launcherAction(act, id) {
     try { await api('/api/launcher/open', { id }); toast(`Opening ${l.name}`, l.running ? 'Bringing it to the front' : 'Starting the launcher…', null, l.color); setTimeout(() => refreshLaunchers(false), 2500); }
     catch (e) { toast(`Couldn't open ${l.name}`, e.message, null, '#ff453a'); }
   } else if (act === 'folder') api('/api/launcher/folder', { id });
+  else if (act === 'close') {
+    try {
+      const result = await api('/api/launchers/closeall', { include: [id] });
+      toast(`Closing ${l.name}…`, '', null, '#ff9f0a');
+      setTimeout(() => refreshLaunchers(false), 2000);
+    } catch (e) { toast(`Couldn't close ${l.name}`, e.message, null, '#ff453a'); }
+  }
   else if (act === 'games') {
     S.lexpand = S.lexpand || new Set();
     if (l.kind !== 'minecraft') { S.filter = l.sources[0]; return go('library'); }
@@ -833,10 +840,10 @@ async function closeAllLaunchers() {
           <span>${busy ? `${esc(l.games.join(', '))} is running. Closing ${esc(l.name)} may close or disconnect it. Tick to close it anyway.` : 'Will be closed, with its background helpers'}</span></div></label>`;
     }).join('');
     const n = L.filter(l => !(l.games && l.games.length) || inc.has(l.id)).length;
-    toolModal('lclose', `${toolHead('power', 'Close all launchers', 'Each launcher gets a clean shutdown first; anything still running after a few seconds is ended. Games and anti-cheat are never touched.')}
+    toolModal('lclose', `${toolHead('power', 'Close launchers', 'Select which launchers to close. Each gets a clean shutdown first; anything still running after a few seconds is ended. Games and anti-cheat are never touched.')}
       <div class="tl-list">${rows}</div>
       <div class="tl-foot"><div class="tl-total">${n ? `Close <b>${n}</b> launcher${n === 1 ? '' : 's'}` : '<span class="muted">Nothing selected</span>'}</div>
-        <button class="btn" data-tclose>Cancel</button><button class="btn danger tl-danger" data-lgo ${n ? '' : 'disabled'}><svg><use href="#i-power"/></svg>Close launchers</button></div>`);
+        <button class="btn" data-tclose>Cancel</button><button class="btn danger tl-danger" data-lgo ${n ? '' : 'disabled'}><svg><use href="#i-power"/></svg>Close</button></div>`);
     const card = modal.querySelector('.tool-card');
     card.addEventListener('change', e => { const r = e.target.closest('[data-lcl]'); if (!r) return; e.target.checked ? inc.add(r.dataset.lcl) : inc.delete(r.dataset.lcl); draw(); });
     card.querySelector('[data-lgo]').addEventListener('click', run);
